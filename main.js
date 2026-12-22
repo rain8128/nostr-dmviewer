@@ -11,7 +11,7 @@ window.onload=()=>{
         ws = new WebSocket(relayUrl);
         ws.onopen=()=>{state.innerText = "connected";}
         ws.onclose=()=>{state.innerText = "disconnected";}
-        ws.onmessage = handleMessage;
+        ws.addEventLister("message", e=>handleMessage(e, relayUrl);
     }
     const get = document.getElementById("get");
     get.onclick = sendReq;
@@ -41,7 +41,7 @@ window.onload=()=>{
         })
     };
 
-    function handleMessage(m){
+    function handleMessage(m, relayUrl){
         const data=JSON.parse(m.data);
         switch(data[0]){
             case "EVENT":
