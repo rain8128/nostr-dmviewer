@@ -11,7 +11,7 @@ window.onload=()=>{
         ws = new WebSocket(relayUrl);
         ws.onopen=()=>{state.innerText = "connected";}
         ws.onclose=()=>{state.innerText = "disconnected";}
-        ws.addEventLister("message", e=>handleMessage(e, relayUrl);
+        ws.addEventLister("message", e=>handleMessage(e, relayUrl));
     }
     const get = document.getElementById("get");
     get.onclick = sendReq;
