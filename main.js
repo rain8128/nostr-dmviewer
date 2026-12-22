@@ -60,6 +60,11 @@ window.onload=()=>{
                         );
                     })
                     break;
+                case "OK":
+                    if(data[2]){
+                        sendReq();
+                    }
+                    break;
                 case "EOSE":
                     if(!data[1].startsWith("profile:")){return;}
                     const pubkey = data[1].match(/profile:(.+)/)[1];
@@ -98,7 +103,8 @@ window.onload=()=>{
         }
     }
     const get = document.getElementById("get");
-    get.onclick=async ()=>{
+    get.onclick = sendReq;
+    async function sendReq(){
         const pubkey = await nostr.getPublicKey();
         ws.send(JSON.stringify(["CLOSE","_"]))
         ws.send(JSON.stringify(["REQ","_",{"#p":[pubkey],kinds:[4],limit:10}]))
