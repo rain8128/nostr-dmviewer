@@ -44,6 +44,22 @@ window.onload=()=>{
                             break;
                         }
                     break;
+                case "AUTH":
+                    const challenge = data[1];
+                    nostr.signEvent({
+                        kind:22242,
+                        tags:[
+                            ["relay", relayUrl],
+                            ["challenge", challenge]
+                        ],
+                        created_at: Math.floor(Date.now()),
+                        content:""
+                    }).then(event=>{
+                        ws.send(
+                            JSON.stringify(["AUTH", event])
+                        );
+                    })
+                    break;
                 case "EOSE":
                     if(!data[1].startsWith("profile:")){return;}
                     const pubkey = data[1].match(/profile:(.+)/)[1];
