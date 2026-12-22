@@ -52,7 +52,7 @@ window.onload=()=>{
                             ["relay", relayUrl],
                             ["challenge", challenge]
                         ],
-                        created_at: Math.floor(Date.now()),
+                        created_at: Math.floor(Date.now()/1000),
                         content:""
                     }).then(event=>{
                         ws.send(
