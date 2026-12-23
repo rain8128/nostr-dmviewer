@@ -96,6 +96,7 @@ window.onload=()=>{
         getProfile(event.pubkey).then(profile=>{
             pubkey.innerText = profile.name;
         });
+        return message;
     };
 
     function authenticate(challenge, relayUrl){
